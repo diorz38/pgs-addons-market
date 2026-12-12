@@ -1,7 +1,7 @@
 # Builds one .pgsaddon per region folder under bahan/maps/ and generates registry.json.
 param(
     [string]$BaseUrl = "https://diorz38.github.io/pgs-addons-market/addons",
-    [string]$SourceUrl = "https://geoservices.big.go.id/portal/home/item.html?id=d1457b6bcf79413e90981e1e564665e9",
+    [string]$Note = "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
     [string]$Version = "1.0.0",
     [string]$MinPgsVersion = "0.10.0"
 )
@@ -45,7 +45,7 @@ foreach ($dir in $regionDirs) {
         version         = $Version
         min_pgs_version = $MinPgsVersion
         description     = $desc
-        source          = $SourceUrl
+        note            = $Note
         maps_dir        = "maps"
     }
     $manifestJson = $manifestObj | ConvertTo-Json -Depth 4
@@ -77,7 +77,7 @@ foreach ($dir in $regionDirs) {
         min_pgs_version = $MinPgsVersion
         author          = "BIG / PGS Add-ons"
         description     = $desc
-        source          = $SourceUrl
+        note            = $Note
         provides        = @("Maps")
         access          = "free"
         download_url    = "$BaseUrl/$addonId.pgsaddon"

@@ -151,7 +151,7 @@
         const action = a.access === 'paid' && a.buy_url
           ? `<a class="btn" href="${a.buy_url}" target="_blank" rel="noopener">Buy</a>`
           : `<a class="btn" href="./addons/${a.id}.pgsaddon" download>Download</a>`;
-        const src = a.source ? `<a class="src-link" href="${a.source}" target="_blank" rel="noopener">Sumber data ↗</a>` : '';
+        const noteHtml = a.note ? `<div class="src-link">${a.note}</div>` : '';
         return `
           <article class="card">
             <div class="card-top">
@@ -163,7 +163,7 @@
             </div>
             <p class="card-desc">${a.description || ''}</p>
             <div class="badges">${badges}</div>
-            ${src}
+            ${noteHtml}
             <div class="card-foot">
               <span>${fmtSize(a.size_bytes || 0)} · PGS ≥ ${a.min_pgs_version || '0.10.0'}</span>
               ${action}
