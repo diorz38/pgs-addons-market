@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PGS Add-ons Market</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #656d76;
+      --border: #d0d7de;
+      --accent: #0969da;
+      --accent-hover: #0550ae;
+      --badge-bg: #ddf4ff;
+      --badge-text: #0969da;
+      --free-bg: #dafbe1;
+      --free-text: #1a7f37;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --card: #161b22;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --accent: #2f81f7;
+        --accent-hover: #58a6ff;
+        --badge-bg: #12263f;
+        --badge-text: #79c0ff;
+        --free-bg: #122d1b;
+        --free-text: #56d364;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; justify-content: space-between; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 1.75rem; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="search"] {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      min-width: 240px;
+      font-size: 0.95rem;
+    }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 16px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-top { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+    .card-title { font-weight: 600; font-size: 1rem; margin: 0; }
+    .card-id { font-size: 0.78rem; color: var(--muted); font-family: ui-monospace, monospace; }
+    .card-desc { margin: 0; font-size: 0.88rem; color: var(--muted); flex: 1; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 500;
+    }
+    .badge.free { background: var(--free-bg); color: var(--free-text); }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .btn {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .src-link { color: var(--muted); font-size: 0.75rem; text-decoration: none; }
+    .src-link:hover { text-decoration: underline; }
+    .empty { color: var(--muted); padding: 32px; text-align: center; background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>PGS Add-ons Market</h1>
+        <p class="subtitle">Katalog paket <code>.pgsaddon</code> resmi untuk PubGen Studio.</p>
+      </div>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Cari add-on (mis. Karawang, Bandung)..." autocomplete="off">
+        <a class="btn" href="./registry.json">registry.json</a>
+      </div>
+    </header>
+    <div id="meta" class="meta">Memuat katalog...</div>
+    <div id="grid" class="grid"></div>
+  </div>
+  <script>
+    const fmtSize = (b) => b >= 1048576 ? (b / 1048576).toFixed(2) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+    let allAddons = [];
+
+    function render() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const grid = document.getElementById('grid');
+      const items = allAddons.filter(a =>
+        !q ||
+        a.name.toLowerCase().includes(q) ||
+        a.id.toLowerCase().includes(q) ||
+        (a.description || '').toLowerCase().includes(q)
+      );
+      if (!items.length) {
+        grid.innerHTML = '<div class="empty">Tidak ada add-on yang cocok dengan pencarian.</div>';
+        return;
+      }
+      grid.innerHTML = items.map(a => {
+        const badges = (a.provides || []).map(p => `<span class="badge">${p}</span>`).join('');
+        const access = a.access === 'paid'
+          ? `<span class="badge">${a.price_label || 'Paid'}</span>`
+          : `<span class="badge free">Free</span>`;
+        const action = a.access === 'paid' && a.buy_url
+          ? `<a class="btn" href="${a.buy_url}" target="_blank" rel="noopener">Buy</a>`
+          : `<a class="btn" href="./addons/${a.id}.pgsaddon" download>Download</a>`;
+        const src = a.source ? `<a class="src-link" href="${a.source}" target="_blank" rel="noopener">Sumber data ↗</a>` : '';
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <h2 class="card-title">${a.name}</h2>
+                <div class="card-id">${a.id} · v${a.version}</div>
+              </div>
+              ${access}
+            </div>
+            <p class="card-desc">${a.description || ''}</p>
+            <div class="badges">${badges}</div>
+            ${src}
+            <div class="card-foot">
+              <span>${fmtSize(a.size_bytes || 0)} · PGS ≥ ${a.min_pgs_version || '0.10.0'}</span>
+              ${action}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('search').addEventListener('input', render);
+    fetch('./registry.json')
+      .then(r => r.json())
+      .then(data => {
+        allAddons = data.addons || [];
+        document.getElementById('meta').textContent =
+          `${allAddons.length} add-on tersedia · Diperbarui ${data.updated_at || '-'}`;
+        render();
+      })
+      .catch(err => {
+        document.getElementById('meta').textContent = 'Gagal memuat registry.json: ' + err;
+      });
+  </script>
+</body>
+</html>
