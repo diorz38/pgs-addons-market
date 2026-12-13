@@ -1,438 +1,546 @@
 {
-    "schema_version":  1,
-    "updated_at":  "2026-12-12",
-    "addons":  [
-                   {
-                       "id":  "peta-bandung",
-                       "name":  "Peta Wilayah Kabupaten Bandung",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "31 peta GeoJSON desa per kecamatan di Bandung untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-bandung.pgsaddon",
-                       "sha256":  "9bcfa58159bb81105ae9771e9583897329891c88e1e91da8210735a83d6d36c0",
-                       "size_bytes":  346582
-                   },
-                   {
-                       "id":  "peta-bandung-barat",
-                       "name":  "Peta Wilayah Kabupaten Bandung Barat",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "16 peta GeoJSON desa per kecamatan di Bandung Barat untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-bandung-barat.pgsaddon",
-                       "sha256":  "068fa42dc8d58f28458935900438ebbd2b2329fc7af2770e3bcff2996ba41f63",
-                       "size_bytes":  227332
-                   },
-                   {
-                       "id":  "peta-bekasi",
-                       "name":  "Peta Wilayah Kabupaten Bekasi",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "23 peta GeoJSON desa per kecamatan di Bekasi untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-bekasi.pgsaddon",
-                       "sha256":  "d69b755b7c390f383f251e063351ea0638d944941d1ff1344605e9a89a0de46d",
-                       "size_bytes":  216815
-                   },
-                   {
-                       "id":  "peta-bogor",
-                       "name":  "Peta Wilayah Kabupaten Bogor",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "40 peta GeoJSON desa per kecamatan di Bogor untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-bogor.pgsaddon",
-                       "sha256":  "a72353548cfd74016ff1352d353be1ddf0ea5a545e328c870caeaafb617127c7",
-                       "size_bytes":  633088
-                   },
-                   {
-                       "id":  "peta-ciamis",
-                       "name":  "Peta Wilayah Kabupaten Ciamis",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "27 peta GeoJSON desa per kecamatan di Ciamis untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-ciamis.pgsaddon",
-                       "sha256":  "648b5d10fae5a805b92c66ad445961aacbdfeccd96114ed95cdcf595ed45998c",
-                       "size_bytes":  360908
-                   },
-                   {
-                       "id":  "peta-cianjur",
-                       "name":  "Peta Wilayah Kabupaten Cianjur",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "32 peta GeoJSON desa per kecamatan di Cianjur untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-cianjur.pgsaddon",
-                       "sha256":  "550aba744fc9f7fd8d497d50ae7aaeb27f206063efca2ca71d74722ee6dadaa1",
-                       "size_bytes":  624849
-                   },
-                   {
-                       "id":  "peta-cirebon",
-                       "name":  "Peta Wilayah Kabupaten Cirebon",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "41 peta GeoJSON desa per kecamatan di Cirebon untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-cirebon.pgsaddon",
-                       "sha256":  "705969e2258f086f86c348eb08103242822e009af5449d956e0024f79549cd53",
-                       "size_bytes":  362524
-                   },
-                   {
-                       "id":  "peta-garut",
-                       "name":  "Peta Wilayah Kabupaten Garut",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "42 peta GeoJSON desa per kecamatan di Garut untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-garut.pgsaddon",
-                       "sha256":  "6cbbb7419ce32c04784f6c244a19305b198903a85930dc906274a6eadf837e7b",
-                       "size_bytes":  579179
-                   },
-                   {
-                       "id":  "peta-indramayu",
-                       "name":  "Peta Wilayah Kabupaten Indramayu",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "31 peta GeoJSON desa per kecamatan di Indramayu untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-indramayu.pgsaddon",
-                       "sha256":  "e0cd0007f2f0cc98b1bfa63341a7dcfe25895b3e6af2065ed908d0b0c45f2862",
-                       "size_bytes":  361318
-                   },
-                   {
-                       "id":  "peta-karawang",
-                       "name":  "Peta Wilayah Kabupaten Karawang",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "30 peta GeoJSON desa per kecamatan di Karawang untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-karawang.pgsaddon",
-                       "sha256":  "1a408ab6686c84a737a334c5dc97ece23c87fdd116bd6c9da8b5db15e49fe996",
-                       "size_bytes":  336616
-                   },
-                   {
-                       "id":  "peta-kota-bandung",
-                       "name":  "Peta Wilayah Kota Bandung",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "30 peta GeoJSON desa per kecamatan di Kota Bandung untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-bandung.pgsaddon",
-                       "sha256":  "bbf0a3b2f9c4016023e6dd9a35151717acd26899b8f8df40ceea631dd8a9450a",
-                       "size_bytes":  89861
-                   },
-                   {
-                       "id":  "peta-kota-banjar",
-                       "name":  "Peta Wilayah Kota Banjar",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "4 peta GeoJSON desa per kecamatan di Kota Banjar untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-banjar.pgsaddon",
-                       "sha256":  "fa81e26aa8651f9cf133d4e696ba13f2649a0b509b7e60b4bd2fe84827080a23",
-                       "size_bytes":  28765
-                   },
-                   {
-                       "id":  "peta-kota-bekasi",
-                       "name":  "Peta Wilayah Kota Bekasi",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "12 peta GeoJSON desa per kecamatan di Kota Bekasi untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-bekasi.pgsaddon",
-                       "sha256":  "c82650e904c1d87855549663a3d2189e2e062bd87d64fa6e0e3399daa20cbe0c",
-                       "size_bytes":  60655
-                   },
-                   {
-                       "id":  "peta-kota-bogor",
-                       "name":  "Peta Wilayah Kota Bogor",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "6 peta GeoJSON desa per kecamatan di Kota Bogor untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-bogor.pgsaddon",
-                       "sha256":  "35d4e97267caaa4a74dea0c6bcc49a204ceaf9472c667825463903eb87622869",
-                       "size_bytes":  51582
-                   },
-                   {
-                       "id":  "peta-kota-cimahi",
-                       "name":  "Peta Wilayah Kota Cimahi",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "3 peta GeoJSON desa per kecamatan di Kota Cimahi untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-cimahi.pgsaddon",
-                       "sha256":  "bcbcb7925911b7f6b568b3eb8fdf48dc5177cc5743e623db013b15c27e645818",
-                       "size_bytes":  15701
-                   },
-                   {
-                       "id":  "peta-kota-cirebon",
-                       "name":  "Peta Wilayah Kota Cirebon",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "5 peta GeoJSON desa per kecamatan di Kota Cirebon untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-cirebon.pgsaddon",
-                       "sha256":  "8f6937a034fe28bb97b86920ce0efe8fd1501c94855332b6ad769479bf411499",
-                       "size_bytes":  16635
-                   },
-                   {
-                       "id":  "peta-kota-depok",
-                       "name":  "Peta Wilayah Kota Depok",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "11 peta GeoJSON desa per kecamatan di Kota Depok untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-depok.pgsaddon",
-                       "sha256":  "fbccbced3a209d939575491ddffb937a12eda3904edf4730f8b401d569168579",
-                       "size_bytes":  69753
-                   },
-                   {
-                       "id":  "peta-kota-sukabumi",
-                       "name":  "Peta Wilayah Kota Sukabumi",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "7 peta GeoJSON desa per kecamatan di Kota Sukabumi untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-sukabumi.pgsaddon",
-                       "sha256":  "6e6b66733b5d533038c5ce35c639074d5ea893c0aed924c79eb83f2385d3e412",
-                       "size_bytes":  26726
-                   },
-                   {
-                       "id":  "peta-kota-tasikmalaya",
-                       "name":  "Peta Wilayah Kota Tasikmalaya",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "10 peta GeoJSON desa per kecamatan di Kota Tasikmalaya untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-tasikmalaya.pgsaddon",
-                       "sha256":  "7d1f0a67dd3deef97f345aa5a9d57b9bddc5d997f8e8df9d3c25a2702f414298",
-                       "size_bytes":  79823
-                   },
-                   {
-                       "id":  "peta-kuningan",
-                       "name":  "Peta Wilayah Kabupaten Kuningan",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "32 peta GeoJSON desa per kecamatan di Kuningan untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-kuningan.pgsaddon",
-                       "sha256":  "0636e67a582c01f3b92281b9c80d0b55f6fa645957cc60f3bb61c604e2d295b5",
-                       "size_bytes":  291628
-                   },
-                   {
-                       "id":  "peta-majalengka",
-                       "name":  "Peta Wilayah Kabupaten Majalengka",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "26 peta GeoJSON desa per kecamatan di Majalengka untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-majalengka.pgsaddon",
-                       "sha256":  "60f8afe9b75b85408a06532a9b79ff04b468a8470e7b540f296c2ceeb30395d2",
-                       "size_bytes":  373580
-                   },
-                   {
-                       "id":  "peta-pangandaran",
-                       "name":  "Peta Wilayah Kabupaten Pangandaran",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "10 peta GeoJSON desa per kecamatan di Pangandaran untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-pangandaran.pgsaddon",
-                       "sha256":  "48bdfd4b2bd0065274dc9489c465576dbb022a2ebb5d043bb2135b9eb0f01b54",
-                       "size_bytes":  140238
-                   },
-                   {
-                       "id":  "peta-purwakarta",
-                       "name":  "Peta Wilayah Kabupaten Purwakarta",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "17 peta GeoJSON desa per kecamatan di Purwakarta untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-purwakarta.pgsaddon",
-                       "sha256":  "c851c63ae149544c540687af1d16adc0e38c1b390cfa2fe2d7e50503797c6f83",
-                       "size_bytes":  220643
-                   },
-                   {
-                       "id":  "peta-subang",
-                       "name":  "Peta Wilayah Kabupaten Subang",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "30 peta GeoJSON desa per kecamatan di Subang untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-subang.pgsaddon",
-                       "sha256":  "b5a75562d532f532468bbf363809a1d46d176712fc3c0ab93673ab16db78cda2",
-                       "size_bytes":  359227
-                   },
-                   {
-                       "id":  "peta-sukabumi",
-                       "name":  "Peta Wilayah Kabupaten Sukabumi",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "47 peta GeoJSON desa per kecamatan di Sukabumi untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-sukabumi.pgsaddon",
-                       "sha256":  "061cabc02dfa3e3401ef953aaa9987c42bbad57c29a6a0bbdc88375f1fc26eb8",
-                       "size_bytes":  721044
-                   },
-                   {
-                       "id":  "peta-sumedang",
-                       "name":  "Peta Wilayah Kabupaten Sumedang",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "26 peta GeoJSON desa per kecamatan di Sumedang untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-sumedang.pgsaddon",
-                       "sha256":  "b4981f2abe0105a751260aed228b4d59caafb103776b7193ebbc5154d6db2a1b",
-                       "size_bytes":  368027
-                   },
-                   {
-                       "id":  "peta-tasikmalaya",
-                       "name":  "Peta Wilayah Kabupaten Tasikmalaya",
-                       "version":  "1.0.0",
-                       "min_pgs_version":  "0.10.0",
-                       "author":  "BIG / PGS Add-ons",
-                       "description":  "39 peta GeoJSON desa per kecamatan di Tasikmalaya untuk peta Cover dan Chart/Region.",
-                       "note":  "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
-                       "provides":  [
-                                        "Maps"
-                                    ],
-                       "access":  "free",
-                       "download_url":  "https://diorz38.github.io/pgs-addons-market/addons/peta-tasikmalaya.pgsaddon",
-                       "sha256":  "909605133ce7a6e5a07dd9b26125efe77cd1c250d6b82aab6b1f7fb6826d8984",
-                       "size_bytes":  529231
-                   }
-               ]
+  "schema_version": 1,
+  "updated_at": "2026-12-12",
+  "addons": [
+    {
+      "id": "peta-bandung",
+      "name": "Peta Wilayah Kabupaten Bandung",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "31 peta GeoJSON desa per kecamatan di Bandung untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-bandung.pgsaddon",
+      "sha256": "9bcfa58159bb81105ae9771e9583897329891c88e1e91da8210735a83d6d36c0",
+      "size_bytes": 346582,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-bandung-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-bandung-preview.png"
+      ]
+    },
+    {
+      "id": "peta-bandung-barat",
+      "name": "Peta Wilayah Kabupaten Bandung Barat",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "16 peta GeoJSON desa per kecamatan di Bandung Barat untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-bandung-barat.pgsaddon",
+      "sha256": "068fa42dc8d58f28458935900438ebbd2b2329fc7af2770e3bcff2996ba41f63",
+      "size_bytes": 227332,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-bandung-barat-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-bandung-barat-preview.png"
+      ]
+    },
+    {
+      "id": "peta-bekasi",
+      "name": "Peta Wilayah Kabupaten Bekasi",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "23 peta GeoJSON desa per kecamatan di Bekasi untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-bekasi.pgsaddon",
+      "sha256": "d69b755b7c390f383f251e063351ea0638d944941d1ff1344605e9a89a0de46d",
+      "size_bytes": 216815,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-bekasi-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-bekasi-preview.png"
+      ]
+    },
+    {
+      "id": "peta-bogor",
+      "name": "Peta Wilayah Kabupaten Bogor",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "40 peta GeoJSON desa per kecamatan di Bogor untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-bogor.pgsaddon",
+      "sha256": "a72353548cfd74016ff1352d353be1ddf0ea5a545e328c870caeaafb617127c7",
+      "size_bytes": 633088,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-bogor-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-bogor-preview.png"
+      ]
+    },
+    {
+      "id": "peta-ciamis",
+      "name": "Peta Wilayah Kabupaten Ciamis",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "27 peta GeoJSON desa per kecamatan di Ciamis untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-ciamis.pgsaddon",
+      "sha256": "648b5d10fae5a805b92c66ad445961aacbdfeccd96114ed95cdcf595ed45998c",
+      "size_bytes": 360908,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-ciamis-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-ciamis-preview.png"
+      ]
+    },
+    {
+      "id": "peta-cianjur",
+      "name": "Peta Wilayah Kabupaten Cianjur",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "32 peta GeoJSON desa per kecamatan di Cianjur untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-cianjur.pgsaddon",
+      "sha256": "550aba744fc9f7fd8d497d50ae7aaeb27f206063efca2ca71d74722ee6dadaa1",
+      "size_bytes": 624849,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-cianjur-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-cianjur-preview.png"
+      ]
+    },
+    {
+      "id": "peta-cirebon",
+      "name": "Peta Wilayah Kabupaten Cirebon",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "41 peta GeoJSON desa per kecamatan di Cirebon untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-cirebon.pgsaddon",
+      "sha256": "705969e2258f086f86c348eb08103242822e009af5449d956e0024f79549cd53",
+      "size_bytes": 362524,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-cirebon-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-cirebon-preview.png"
+      ]
+    },
+    {
+      "id": "peta-garut",
+      "name": "Peta Wilayah Kabupaten Garut",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "42 peta GeoJSON desa per kecamatan di Garut untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-garut.pgsaddon",
+      "sha256": "6cbbb7419ce32c04784f6c244a19305b198903a85930dc906274a6eadf837e7b",
+      "size_bytes": 579179,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-garut-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-garut-preview.png"
+      ]
+    },
+    {
+      "id": "peta-indramayu",
+      "name": "Peta Wilayah Kabupaten Indramayu",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "31 peta GeoJSON desa per kecamatan di Indramayu untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-indramayu.pgsaddon",
+      "sha256": "e0cd0007f2f0cc98b1bfa63341a7dcfe25895b3e6af2065ed908d0b0c45f2862",
+      "size_bytes": 361318,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-indramayu-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-indramayu-preview.png"
+      ]
+    },
+    {
+      "id": "peta-karawang",
+      "name": "Peta Wilayah Kabupaten Karawang",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "30 peta GeoJSON desa per kecamatan di Karawang untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-karawang.pgsaddon",
+      "sha256": "1a408ab6686c84a737a334c5dc97ece23c87fdd116bd6c9da8b5db15e49fe996",
+      "size_bytes": 336616,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-karawang-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-karawang-preview.png"
+      ]
+    },
+    {
+      "id": "peta-kota-bandung",
+      "name": "Peta Wilayah Kota Bandung",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "30 peta GeoJSON desa per kecamatan di Kota Bandung untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-bandung.pgsaddon",
+      "sha256": "bbf0a3b2f9c4016023e6dd9a35151717acd26899b8f8df40ceea631dd8a9450a",
+      "size_bytes": 89861,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-bandung-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-bandung-preview.png"
+      ]
+    },
+    {
+      "id": "peta-kota-banjar",
+      "name": "Peta Wilayah Kota Banjar",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "4 peta GeoJSON desa per kecamatan di Kota Banjar untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-banjar.pgsaddon",
+      "sha256": "fa81e26aa8651f9cf133d4e696ba13f2649a0b509b7e60b4bd2fe84827080a23",
+      "size_bytes": 28765,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-banjar-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-banjar-preview.png"
+      ]
+    },
+    {
+      "id": "peta-kota-bekasi",
+      "name": "Peta Wilayah Kota Bekasi",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "12 peta GeoJSON desa per kecamatan di Kota Bekasi untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-bekasi.pgsaddon",
+      "sha256": "c82650e904c1d87855549663a3d2189e2e062bd87d64fa6e0e3399daa20cbe0c",
+      "size_bytes": 60655,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-bekasi-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-bekasi-preview.png"
+      ]
+    },
+    {
+      "id": "peta-kota-bogor",
+      "name": "Peta Wilayah Kota Bogor",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "6 peta GeoJSON desa per kecamatan di Kota Bogor untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-bogor.pgsaddon",
+      "sha256": "35d4e97267caaa4a74dea0c6bcc49a204ceaf9472c667825463903eb87622869",
+      "size_bytes": 51582,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-bogor-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-bogor-preview.png"
+      ]
+    },
+    {
+      "id": "peta-kota-cimahi",
+      "name": "Peta Wilayah Kota Cimahi",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "3 peta GeoJSON desa per kecamatan di Kota Cimahi untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-cimahi.pgsaddon",
+      "sha256": "bcbcb7925911b7f6b568b3eb8fdf48dc5177cc5743e623db013b15c27e645818",
+      "size_bytes": 15701,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-cimahi-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-cimahi-preview.png"
+      ]
+    },
+    {
+      "id": "peta-kota-cirebon",
+      "name": "Peta Wilayah Kota Cirebon",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "5 peta GeoJSON desa per kecamatan di Kota Cirebon untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-cirebon.pgsaddon",
+      "sha256": "8f6937a034fe28bb97b86920ce0efe8fd1501c94855332b6ad769479bf411499",
+      "size_bytes": 16635,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-cirebon-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-cirebon-preview.png"
+      ]
+    },
+    {
+      "id": "peta-kota-depok",
+      "name": "Peta Wilayah Kota Depok",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "11 peta GeoJSON desa per kecamatan di Kota Depok untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-depok.pgsaddon",
+      "sha256": "fbccbced3a209d939575491ddffb937a12eda3904edf4730f8b401d569168579",
+      "size_bytes": 69753,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-depok-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-depok-preview.png"
+      ]
+    },
+    {
+      "id": "peta-kota-sukabumi",
+      "name": "Peta Wilayah Kota Sukabumi",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "7 peta GeoJSON desa per kecamatan di Kota Sukabumi untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-sukabumi.pgsaddon",
+      "sha256": "6e6b66733b5d533038c5ce35c639074d5ea893c0aed924c79eb83f2385d3e412",
+      "size_bytes": 26726,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-sukabumi-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-sukabumi-preview.png"
+      ]
+    },
+    {
+      "id": "peta-kota-tasikmalaya",
+      "name": "Peta Wilayah Kota Tasikmalaya",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "10 peta GeoJSON desa per kecamatan di Kota Tasikmalaya untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-kota-tasikmalaya.pgsaddon",
+      "sha256": "7d1f0a67dd3deef97f345aa5a9d57b9bddc5d997f8e8df9d3c25a2702f414298",
+      "size_bytes": 79823,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-tasikmalaya-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-kota-tasikmalaya-preview.png"
+      ]
+    },
+    {
+      "id": "peta-kuningan",
+      "name": "Peta Wilayah Kabupaten Kuningan",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "32 peta GeoJSON desa per kecamatan di Kuningan untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-kuningan.pgsaddon",
+      "sha256": "0636e67a582c01f3b92281b9c80d0b55f6fa645957cc60f3bb61c604e2d295b5",
+      "size_bytes": 291628,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-kuningan-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-kuningan-preview.png"
+      ]
+    },
+    {
+      "id": "peta-majalengka",
+      "name": "Peta Wilayah Kabupaten Majalengka",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "26 peta GeoJSON desa per kecamatan di Majalengka untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-majalengka.pgsaddon",
+      "sha256": "60f8afe9b75b85408a06532a9b79ff04b468a8470e7b540f296c2ceeb30395d2",
+      "size_bytes": 373580,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-majalengka-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-majalengka-preview.png"
+      ]
+    },
+    {
+      "id": "peta-pangandaran",
+      "name": "Peta Wilayah Kabupaten Pangandaran",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "10 peta GeoJSON desa per kecamatan di Pangandaran untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-pangandaran.pgsaddon",
+      "sha256": "48bdfd4b2bd0065274dc9489c465576dbb022a2ebb5d043bb2135b9eb0f01b54",
+      "size_bytes": 140238,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-pangandaran-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-pangandaran-preview.png"
+      ]
+    },
+    {
+      "id": "peta-purwakarta",
+      "name": "Peta Wilayah Kabupaten Purwakarta",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "17 peta GeoJSON desa per kecamatan di Purwakarta untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-purwakarta.pgsaddon",
+      "sha256": "c851c63ae149544c540687af1d16adc0e38c1b390cfa2fe2d7e50503797c6f83",
+      "size_bytes": 220643,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-purwakarta-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-purwakarta-preview.png"
+      ]
+    },
+    {
+      "id": "peta-subang",
+      "name": "Peta Wilayah Kabupaten Subang",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "30 peta GeoJSON desa per kecamatan di Subang untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-subang.pgsaddon",
+      "sha256": "b5a75562d532f532468bbf363809a1d46d176712fc3c0ab93673ab16db78cda2",
+      "size_bytes": 359227,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-subang-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-subang-preview.png"
+      ]
+    },
+    {
+      "id": "peta-sukabumi",
+      "name": "Peta Wilayah Kabupaten Sukabumi",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "47 peta GeoJSON desa per kecamatan di Sukabumi untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-sukabumi.pgsaddon",
+      "sha256": "061cabc02dfa3e3401ef953aaa9987c42bbad57c29a6a0bbdc88375f1fc26eb8",
+      "size_bytes": 721044,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-sukabumi-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-sukabumi-preview.png"
+      ]
+    },
+    {
+      "id": "peta-sumedang",
+      "name": "Peta Wilayah Kabupaten Sumedang",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "26 peta GeoJSON desa per kecamatan di Sumedang untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-sumedang.pgsaddon",
+      "sha256": "b4981f2abe0105a751260aed228b4d59caafb103776b7193ebbc5154d6db2a1b",
+      "size_bytes": 368027,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-sumedang-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-sumedang-preview.png"
+      ]
+    },
+    {
+      "id": "peta-tasikmalaya",
+      "name": "Peta Wilayah Kabupaten Tasikmalaya",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BIG / PGS Add-ons",
+      "description": "39 peta GeoJSON desa per kecamatan di Tasikmalaya untuk peta Cover dan Chart/Region.",
+      "note": "Data geojson berasal dari data publik di web https://geoservices.big.go.id dengan tingkat akurasi yang disesuaikan menjadi 20 persen",
+      "provides": [
+        "Maps"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/peta-tasikmalaya.pgsaddon",
+      "sha256": "909605133ce7a6e5a07dd9b26125efe77cd1c250d6b82aab6b1f7fb6826d8984",
+      "size_bytes": 529231,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/peta-tasikmalaya-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/peta-tasikmalaya-preview.png"
+      ]
+    }
+  ]
 }
