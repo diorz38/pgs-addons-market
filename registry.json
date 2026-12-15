@@ -17,7 +17,11 @@
       "access": "free",
       "download_url": "https://diorz38.github.io/pgs-addons-market/addons/bps_brs.pgsaddon",
       "sha256": "7f4a6309e7ebcb4784754946cd304020bd00dacf38c43190e498909cd3f679e6",
-      "size_bytes": 3320248
+      "size_bytes": 3320248,
+      "thumbnail_url": "https://diorz38.github.io/pgs-addons-market/previews/bps_brs-thumb.png",
+      "preview_urls": [
+        "https://diorz38.github.io/pgs-addons-market/previews/bps_brs-preview.png"
+      ]
     },
     {
       "id": "peta-bandung",
