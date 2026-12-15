@@ -1,7 +1,24 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-15",
   "addons": [
+    {
+      "id": "bps_brs",
+      "name": "BPS Berita Resmi Statistik (BRS)",
+      "version": "1.0.0",
+      "min_pgs_version": "0.10.0",
+      "author": "BPS / PGS Add-ons",
+      "description": "Profil publikasi, template sampul, header/footer (hf-brs), dan tata letak resmi BPS Berita Resmi Statistik (BRS).",
+      "note": "Paket add-on resmi BPS Berita Resmi Statistik (BRS) untuk PubGen Studio.",
+      "provides": [
+        "Profile",
+        "Covers"
+      ],
+      "access": "free",
+      "download_url": "https://diorz38.github.io/pgs-addons-market/addons/bps_brs.pgsaddon",
+      "sha256": "7f4a6309e7ebcb4784754946cd304020bd00dacf38c43190e498909cd3f679e6",
+      "size_bytes": 3320248
+    },
     {
       "id": "peta-bandung",
       "name": "Peta Wilayah Kabupaten Bandung",
