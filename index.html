@@ -56,7 +56,24 @@
       min-width: 240px;
       font-size: 0.95rem;
     }
-    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 16px; }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
+    .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .cat-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .cat-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .badge.pub { background: #e0e7ff; color: #3730a3; }
+    @media (prefers-color-scheme: dark) { .badge.pub { background: #1e1b4b; color: #c7d2fe; } }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -124,27 +141,55 @@
       </div>
     </header>
     <div id="meta" class="meta">Memuat katalog...</div>
+    <div id="cats" class="cats"></div>
     <div id="grid" class="grid"></div>
   </div>
   <script>
     const fmtSize = (b) => b >= 1048576 ? (b / 1048576).toFixed(2) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
     let allAddons = [];
+    let selectedCat = '';
+
+    function renderCategories() {
+      const counts = new Map();
+      for (const a of allAddons) {
+        for (const p of (a.provides || [])) {
+          counts.set(p, (counts.get(p) || 0) + 1);
+        }
+      }
+      const order = ['Publication', 'Maps', 'Covers', 'Templates', 'Themes', 'Glossary', 'AI Presets'];
+      const cats = [...order.filter(c => counts.has(c)), ...[...counts.keys()].filter(c => !order.includes(c))];
+      const el = document.getElementById('cats');
+      const pills = [`<button class="cat-pill ${selectedCat === '' ? 'active' : ''}" data-cat="">Semua (${allAddons.length})</button>`];
+      for (const c of cats) {
+        pills.push(`<button class="cat-pill ${selectedCat === c ? 'active' : ''}" data-cat="${c}">${c} (${counts.get(c)})</button>`);
+      }
+      el.innerHTML = pills.join('');
+      el.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedCat = btn.dataset.cat || '';
+          renderCategories();
+          render();
+        });
+      });
+    }
 
     function render() {
       const q = document.getElementById('search').value.trim().toLowerCase();
       const grid = document.getElementById('grid');
-      const items = allAddons.filter(a =>
-        !q ||
-        a.name.toLowerCase().includes(q) ||
-        a.id.toLowerCase().includes(q) ||
-        (a.description || '').toLowerCase().includes(q)
-      );
+      const items = allAddons.filter(a => {
+        const matchCat = !selectedCat || (a.provides || []).some(p => p.toLowerCase() === selectedCat.toLowerCase());
+        const matchSearch = !q ||
+          a.name.toLowerCase().includes(q) ||
+          a.id.toLowerCase().includes(q) ||
+          (a.description || '').toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
       if (!items.length) {
         grid.innerHTML = '<div class="empty">Tidak ada add-on yang cocok dengan pencarian.</div>';
         return;
       }
       grid.innerHTML = items.map(a => {
-        const badges = (a.provides || []).map(p => `<span class="badge">${p}</span>`).join('');
+        const badges = (a.provides || []).map(p => `<span class="badge ${p.toLowerCase() === 'publication' ? 'pub' : ''}">${p}</span>`).join('');
         const access = a.access === 'paid'
           ? `<span class="badge">${a.price_label || 'Paid'}</span>`
           : `<span class="badge free">Free</span>`;
@@ -180,6 +225,7 @@
         allAddons = data.addons || [];
         document.getElementById('meta').textContent =
           `${allAddons.length} add-on tersedia · Diperbarui ${data.updated_at || '-'}`;
+        renderCategories();
         render();
       })
       .catch(err => {

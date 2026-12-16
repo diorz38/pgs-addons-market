@@ -11,8 +11,7 @@
       "description": "Profil publikasi, template sampul, header/footer (hf-brs), dan tata letak resmi BPS Berita Resmi Statistik (BRS).",
       "note": "Paket add-on resmi BPS Berita Resmi Statistik (BRS) untuk PubGen Studio.",
       "provides": [
-        "Profile",
-        "Covers"
+        "Publication"
       ],
       "access": "free",
       "download_url": "https://diorz38.github.io/pgs-addons-market/addons/bps_brs.pgsaddon",
