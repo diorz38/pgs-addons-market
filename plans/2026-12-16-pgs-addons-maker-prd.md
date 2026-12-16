@@ -3,7 +3,7 @@
 - **Date:** 2026-12-16
 - **Status:** Draft PRD
 - **Supersedes / Expands:** [2026-12-12-pgs-addons-maker.md](file:///f:/GitHub/designcraft-pubgen/pgs-addons-market/plans/2026-12-12-pgs-addons-maker.md)
-- **Repositories:** `designcraft-pubgen` (`crates/pubgen-core`, `crates/pubgen-compile`, `apps/pgs-addon-maker`) & `pgs-addons-market`
+- **Repositories:** `designcraft-pubgen` (`crates/pubgen-core`, `crates/pubgen-compile`, `crates/ui-egui`) & `pgs-addons-market`
 
 ---
 
@@ -19,7 +19,7 @@ However, when someone wants a **new publication type** (monograph, annual report
 ### Core Product Idea
 Build **PGS Add-ons Maker** as a **strict capability bridge** between add-on creators and `pubgen-compile`:
 - **Strict v1 Guardrail:** Every option in the Add-on Maker maps 1:1 to a publication element or layout mode that `pubgen-compile` actually implements and renders. Users **cannot** pick unsupported free-form layouts; instead they compose from verified building blocks.
-- **Zero Drift (Rust-only, standalone workspace app):** Built as a dedicated Rust application at **`apps/pgs-addon-maker`** (per `AGENTS.md`, no JS/TS/Electron/Tauri/webview), sharing `pubgen-core`, `pubgen-compile`, and `designcraft-ui-egui` directly so validation, compilation, and preview rendering match `pgs` and `pgs-cli` byte-for-byte.
+- **Zero Drift (Rust-only, Integrated PGS Studio Mode):** Built as an internal module in **`crates/ui-egui/src/panels/pubgen/addon_maker/`** (`StudioMode::AddonMaker`, accessed via the app bar mode dropdown alongside `DesignCraft`, `Orchestrator`, and `Workbook`), sharing `pubgen-core`, `pubgen-compile`, `theme::Tokens`, and the live DesignCraft cover editor directly inside one binary.
 
 ---
 
@@ -27,7 +27,7 @@ Build **PGS Add-ons Maker** as a **strict capability bridge** between add-on cre
 
 ### Goals
 1. **First-Class `Publication` Market Category:** Introduce `"Publication"` as a top-level category in `pgs-addons-market` (`registry.json` & `index.html`) and PubGen Studio's Add-ons UI (`crates/ui-egui/src/panels/pubgen/addons.rs`), bundling profile, extensions, cover/divider templates, glossary, and starter blueprint as one cohesive publication type (migrating `bps_brs` from split `["Profile", "Covers"]` to `["Publication"]`).
-2. **End-to-end Publication Type Authoring (`apps/pgs-addon-maker`):** Allow users to create, configure, preview, validate, and export `.pgsaddon` packages without writing JSON or ZIP manifests by hand.
+2. **End-to-end Publication Type Authoring (`StudioMode::AddonMaker`):** Allow users to create, configure, edit `.designcraft` covers seamlessly in DesignCraft mode, preview, validate, and export `.pgsaddon` packages inside PGS without writing JSON or ZIP manifests by hand.
 3. **Compiler Bridge Parity (`pubgen-compile`):** Wire `pubgen-compile` and `pubgen-core` so every capability exposed in the Add-on Maker produces real, deterministic PDF/EPUB output—no silent fallbacks to `bps_dda`.
 4. **Strict Capability Matrix:** Lock UI controls to supported element modes (Cover, Inside Cover, Back Cover, Divider, Narrative, Table, Chart, Map, TOC), with explicit validation diagnostics when required templates or slots are missing.
 5. **Live Sample Compile & Preview:** Bundle a synthetic mini-fixture per language (`Id`, `En`, `IdEn`) so authors can click **Test Compile** inside the maker and inspect rendered PNG pages before exporting `.pgsaddon`.
@@ -96,8 +96,8 @@ Reusable Rust core (`crates/pubgen-addon-cli` or `apps/pubgen-cli` subcommands) 
 - `pgs-addon pack <dir> [--out addons/]`
   Runs `check`, packs forward-slash `.pgsaddon` ZIP, computes SHA-256 & `size_bytes`, and prints a copy-paste `registry.json` object.
 
-### Phase 2 — Standalone Rust GUI App (`apps/pgs-addon-maker`)
-Create a new workspace binary crate at **`apps/pgs-addon-maker`** (Rust / `eframe` + `egui`, sharing `pubgen-core`, `pubgen-compile`, `designcraft-render`, and reusable `designcraft-ui-egui` widgets):
+### Phase 2 — Integrated PGS Add-ons Maker Module (`crates/ui-egui` + `StudioMode::AddonMaker`)
+Implement the 5-tab Add-ons Maker workspace module directly inside PGS (`crates/ui-egui/src/panels/pubgen/addon_maker/`) and convert the top bar mode switcher into a unified dropdown menu (`DesignCraft`, `Orchestrator`, `Workbook`, `Add-ons Maker`):
 - **DesignCraft Template Round-Trip:** "Edit Cover / Divider in DesignCraft" button launches `designcraft` / `pgs` on the `.designcraft` template (or opens an embedded preview canvas), saves back into the add-on project's `templates/` folder, and auto-renders a thumbnail via `designcraft-render`.
 - **Wizard / Tabbed Editor (5 Panels):**
   1. **Package Info:** `id`, `name`, `version`, `min_pgs_version`, `author`, `description`, `note`, `provides` badges, live ID/safety validator.
@@ -110,7 +110,7 @@ Create a new workspace binary crate at **`apps/pgs-addon-maker`** (Rust / `efram
 - **First-Class `"Publication"` Category (Bundles All Elements as One Type):**
   - Update PubGen Studio's Add-ons Market UI (`crates/ui-egui/src/panels/pubgen/addons.rs`): add `"Publication"` first in `dropdown_categories` (`["Publication", "Maps", "Covers", "Templates", "Themes", "Glossary", "AI Presets"]` — retiring the split `"Profiles"` / `"Profile"` vs `"Covers"` confusion for full publication packs) and add a `"Publication"` badge/banner style in `category_visual`.
   - Update `pgs-addons-market/registry.json` & `pgs-addons-market/index.html`: migrate `bps_brs` from `"provides": ["Profile", "Covers"]` to `"provides": ["Publication"]`, and add category filter pills in `index.html` with `Publication` highlighted.
-  - Default `apps/pgs-addon-maker` and `pgs-addon new --kind publication` / `pgs-addon pack` to emit `"provides": ["Publication"]` whenever a package bundles a `profile.json` + templates as a complete publication style (while still supporting standalone `Maps`, `Covers`, `Themes`, `Glossary`, or `AI Presets` add-ons).
+  - Default **Add-ons Maker** and `pgs-cli addon new --kind publication` / `pgs-cli addon pack` to emit `"provides": ["Publication"]` whenever a package bundles a `profile.json` + templates as a complete publication style (while still supporting standalone `Maps`, `Covers`, `Themes`, `Glossary`, or `AI Presets` add-ons).
 - **CI Validation:** GitHub Actions PR workflow in `pgs-addons-market` running `pgs-addon check` on modified `.pgsaddon` files, verifying `registry.json` `sha256` & `size_bytes`, checking `"Publication"` packs include a valid `profile.json` + templates, and ensuring `preview_urls` / `thumbnail_url` assets exist.
 
 ---
@@ -126,6 +126,6 @@ Create a new workspace binary crate at **`apps/pgs-addon-maker`** (Rust / `efram
 
 ## 7. Open Decisions
 
-1. **Distribution of `apps/pgs-addon-maker`:** Bundle `pgs-addon-maker.exe` alongside the release archive / Windows Store package, or ship it as a standalone creator download from GitHub Releases?
+1. **Packaging & Distribution:** Shipped directly inside the single `pgs` binary (`pubgen-studio`) for both Portable x64 and Microsoft Store, with headless scaffolding/validation/packing exposed via `pgs-cli addon`.
 2. **Sample Data Editor:** Should v1 Test Compile use a fixed built-in synthetic sample dataset (always works, fast) plus an optional user-supplied `.xlsx`/`.pubgen` test file override?
 3. **Paid/Commercial Market Flag (`access`):** `registry.json` already has `"access": "free"`; keep Add-on Maker neutral on access/licensing while requiring clear `note` attribution.
