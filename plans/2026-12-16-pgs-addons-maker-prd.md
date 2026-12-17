@@ -1,7 +1,7 @@
 # PRD: PGS Add-ons Maker — Publication Builder & Capability Bridge
 
-- **Date:** 2026-12-16
-- **Status:** Draft PRD
+- **Date:** 2026-12-16 (Updated 2026-12-17)
+- **Status:** Implemented (v1 Capability Bridge & Market CI)
 - **Supersedes / Expands:** [2026-12-12-pgs-addons-maker.md](file:///f:/GitHub/designcraft-pubgen/pgs-addons-market/plans/2026-12-12-pgs-addons-maker.md)
 - **Repositories:** `designcraft-pubgen` (`crates/pubgen-core`, `crates/pubgen-compile`, `crates/ui-egui`) & `pgs-addons-market`
 
@@ -44,7 +44,7 @@ Build **PGS Add-ons Maker** as a **strict capability bridge** between add-on cre
 
 1. **Internal / Institutional Template Authors (BPS regions, ministries, publishers):** Want to publish official regional editions or new publication series (e.g., *Statistik Daerah*, *Indikator Kesejahteraan Rakyat*, *LAKIP/LPPD*, *Corporate Annual Report*) into `pgs-addons-market`.
 2. **Community Contributors:** Supply regional GeoJSON map packs (`peta-*.pgsaddon`), cover templates, glossaries, or custom theme packs.
-3. **CI / Maintainers:** Run CLI validation (`pgs-addon check`) on PRs in `pgs-addons-market` to verify integrity, safety limits, SHA-256, and zero secret leakage.
+3. **CI / Maintainers:** Run CLI validation (`pgs-cli addon check`) and `scripts/validate_market.py` on PRs in `pgs-addons-market` to verify integrity, safety limits, SHA-256, and zero secret leakage.
 
 ---
 
@@ -85,15 +85,15 @@ Before the Add-on Maker UI can promise "what you configure is what compiles":
 3. **Self-Contained Portability (`.pubgen` snapshot):**
    - When a project is saved in `pgs`, embed the resolved `profile.json`, `extensions.json`, and referenced cover/divider `.designcraft` templates inside the `.pubgen` container so `pgs-cli build` works headlessly even without the add-on installed globally.
 
-### Phase 1 — CLI Foundation (`pgs-addon` / `pgs-cli addon`)
-Reusable Rust core (`crates/pubgen-addon-cli` or `apps/pubgen-cli` subcommands) built on `pubgen-core` + `pubgen-compile`:
-- `pgs-addon new <id> --kind publication|maps|covers|themes|glossary|ai`
-  Scaffolds directory layout, valid `addon.json` (with required `note`), baseline `profile.json`, `extensions.json`, and sample templates.
-- `pgs-addon check <dir|file.pgsaddon>`
-  Runs all `pubgen-core::addons` checks (ID format, reserved ID guard, relative path traversal, size/entry caps, no secrets in `ai_providers.json`, template `.designcraft` slot checks, regex compilation on `sheet_routing`).
-- `pgs-addon preview <dir|file.pgsaddon> --out <dir>`
+### Phase 1 — CLI Foundation (`pgs-cli addon`)
+Reusable Rust core (`crates/pubgen-core::addon_authoring` + `apps/pubgen-cli`) built on `pubgen-core` + `pubgen-compile`:
+- `pgs-cli addon new <id> --kind publication|maps|covers|themes|glossary|ai`
+  Scaffolds directory layout, valid `addon.json` (with required `note`), baseline `profile.json`, `extensions.json`, `blueprint.json`, and sample templates.
+- `pgs-cli addon check <dir|file.pgsaddon>`
+  Runs all `pubgen-core::addons` checks (ID format, reserved ID guard, relative path traversal, size/entry caps, no secrets in `ai_providers.json`, template `.designcraft` slot checks, `blueprint.json` card validation, regex compilation on `sheet_routing`).
+- `pgs-cli addon preview <dir|file.pgsaddon> --out <dir>`
   Runs `pubgen-compile` against an embedded minimal synthetic dataset (cover + front-matter + 1–2 chapters + 2-level table + chart + TOC) and exports PDF + page PNG previews.
-- `pgs-addon pack <dir> [--out addons/]`
+- `pgs-cli addon pack <dir> [--out addons/]`
   Runs `check`, packs forward-slash `.pgsaddon` ZIP, computes SHA-256 & `size_bytes`, and prints a copy-paste `registry.json` object.
 
 ### Phase 2 — Integrated PGS Add-ons Maker Module (`crates/ui-egui` + `StudioMode::AddonMaker`)
@@ -111,7 +111,7 @@ Implement the 5-tab Add-ons Maker workspace module directly inside PGS (`crates/
   - Update PubGen Studio's Add-ons Market UI (`crates/ui-egui/src/panels/pubgen/addons.rs`): add `"Publication"` first in `dropdown_categories` (`["Publication", "Maps", "Covers", "Templates", "Themes", "Glossary", "AI Presets"]` — retiring the split `"Profiles"` / `"Profile"` vs `"Covers"` confusion for full publication packs) and add a `"Publication"` badge/banner style in `category_visual`.
   - Update `pgs-addons-market/registry.json` & `pgs-addons-market/index.html`: migrate `bps_brs` from `"provides": ["Profile", "Covers"]` to `"provides": ["Publication"]`, and add category filter pills in `index.html` with `Publication` highlighted.
   - Default **Add-ons Maker** and `pgs-cli addon new --kind publication` / `pgs-cli addon pack` to emit `"provides": ["Publication"]` whenever a package bundles a `profile.json` + templates as a complete publication style (while still supporting standalone `Maps`, `Covers`, `Themes`, `Glossary`, or `AI Presets` add-ons).
-- **CI Validation:** GitHub Actions PR workflow in `pgs-addons-market` running `pgs-addon check` on modified `.pgsaddon` files, verifying `registry.json` `sha256` & `size_bytes`, checking `"Publication"` packs include a valid `profile.json` + templates, and ensuring `preview_urls` / `thumbnail_url` assets exist.
+- **CI Validation:** GitHub Actions PR workflow in `pgs-addons-market` (`.github/workflows/validate-market.yml` + `scripts/validate_market.py`) verifying `registry.json` `sha256` & `size_bytes`, checking `"Publication"` packs include a valid `profile.json` + templates, scanning `ai_providers.json` for secrets, and ensuring `preview_urls` / `thumbnail_url` assets exist.
 
 ---
 
@@ -120,12 +120,12 @@ Implement the 5-tab Add-ons Maker workspace module directly inside PGS (`crates/
 1. **Non-BPS Publication Test:** Using only the Add-on Maker (zero Rust code edits), a contributor can build an **`academic_journal` or `corporate_report.pgsaddon`** using `HorizontalRulesOnly` tables, custom A4/B5 margins, custom `.designcraft` cover & divider templates, English-only headers/footers, and custom `Daftar Isi`/TOC labels — and `pgs-cli build` renders a clean, zero-error PDF matching the configured rules.
 2. **Constraint Safety:** Invalid IDs (`bps_dda`, uppercase, traversal paths), invalid regexes in `sheet_routing`, missing required cover slots, oversized ZIPs, or accidental API key fields are blocked before `.pgsaddon` export.
 3. **Round-Trip Portability:** A `.pubgen` project created with a custom `.pgsaddon` compiles identically in both PubGen Studio (`pgs`) and headless CLI (`pgs-cli`).
-4. **Market CI Validation:** `pgs-addon check` passes on every existing `.pgsaddon` currently in `pgs-addons-market/addons/` (`bps_brs.pgsaddon` and all 27 `peta-*.pgsaddon` packs).
+4. **Market CI Validation:** `pgs-cli addon check` and `scripts/validate_market.py` pass on every existing `.pgsaddon` currently in `pgs-addons-market/addons/` (`bps_brs.pgsaddon` and all 27 `peta-*.pgsaddon` packs).
 
 ---
 
-## 7. Open Decisions
+## 7. Decisions (Resolved for v1)
 
 1. **Packaging & Distribution:** Shipped directly inside the single `pgs` binary (`pubgen-studio`) for both Portable x64 and Microsoft Store, with headless scaffolding/validation/packing exposed via `pgs-cli addon`.
-2. **Sample Data Editor:** Should v1 Test Compile use a fixed built-in synthetic sample dataset (always works, fast) plus an optional user-supplied `.xlsx`/`.pubgen` test file override?
+2. **Sample Data Editor:** Test Compile uses the fast built-in synthetic sample dataset by default, with an optional user-supplied `.pubgen` file override (`Pick .pubgen Sample...`) in Tab 5.
 3. **Paid/Commercial Market Flag (`access`):** `registry.json` already has `"access": "free"`; keep Add-on Maker neutral on access/licensing while requiring clear `note` attribution.
